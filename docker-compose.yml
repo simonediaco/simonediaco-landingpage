@@ -1,12 +1,11 @@
-version: '3'
-
 services:
   app:
     build: .
+    restart: unless-stopped
     ports:
+      # Behind a reverse proxy on the same host, prefer "127.0.0.1:3000:3000" and set TRUST_PROXY=1 in .env
       - "3000:3000"
-    volumes:
-      - .:/app
-      - /app/node_modules
     env_file:
       - .env
+    environment:
+      NODE_ENV: production   # wins over whatever NODE_ENV is in .env

@@ -1,18 +1,17 @@
-FROM node:18-alpine
+FROM node:24-alpine
 
+ENV NODE_ENV=production
 WORKDIR /app
 
-# Copy package.json and package-lock.json
-COPY package*.json ./
+COPY package.json package-lock.json ./
+RUN npm ci --omit=dev && npm cache clean --force
 
-# Install dependencies
-RUN npm install
+COPY server.js ./
+COPY views ./views
+COPY content ./content
+COPY public ./public
 
-# Copy the rest of the application code
-COPY . .
-
-# Expose port
+USER node
 EXPOSE 3000
-
-# Start the server
-CMD ["npm", "start"]
+HEALTHCHECK --interval=30s --timeout=3s CMD wget -qO- http://127.0.0.1:3000/healthz || exit 1
+CMD ["node", "server.js"]

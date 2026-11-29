@@ -1,97 +1,42 @@
-# Simone Diaco - Personal Portfolio Website
+# simonediaco — landing page
 
-Una moderna landing page personale, responsive e multilingual per Simone Diaco, sviluppatore software.
+Landing page personale. Pagina statica (HTML/CSS/JS, nessun framework) con animazioni GSAP, smooth scroll Lenis e un liquido in WebGL2, servita da un piccolo server Express che gestisce anche il form di contatto.
 
-## Caratteristiche
-
-- Design moderno e responsivo
-- Supporto multilingue (Italiano e Inglese)
-- Animazioni di entrata per le sezioni
-- Form di contatto funzionante
-- Completamente containerizzato con Docker
-
-## Struttura del Progetto
+## Struttura
 
 ```
-.
-├── docker-compose.yml
-├── Dockerfile
-├── package.json
-├── server.js
-├── .env
-├── README.md
-└── public/
-    ├── index.html
-    ├── css/
-    │   └── style.css
-    ├── js/
-    │   ├── main.js
-    │   └── translations.js
-    └── img/
-        ├── profile.jpg
-        ├── about.jpg
-        └── projects/
-            └── ...
+server.js            Express: pagine IT (/) ed EN (/en/), file statici, header di sicurezza, POST /api/contact, /healthz
+content/it.json      tutti i testi in italiano   ← per cambiare un testo si modifica solo qui
+content/en.json      tutti i testi in inglese
+views/page.js        template HTML della pagina (genera una pagina per lingua)
+public/css/site.css
+public/js/site.js    liquido WebGL, animazioni, form
+public/assets/
 ```
 
-## Prerequisiti
+Nei file di contenuto, le parole tra `*asterischi*` diventano corsivo colorato.
+In produzione le pagine vengono generate una volta all'avvio: dopo aver cambiato un testo serve
+`docker compose up -d --build`. In sviluppo (`npm run dev`) i testi vengono riletti a ogni richiesta.
 
-- Docker e Docker Compose
-- Node.js (per lo sviluppo locale)
+GSAP e Lenis sono dipendenze npm, servite dal server su `/vendor/gsap` e `/vendor/lenis`: niente script da CDN di terze parti.
 
-## Configurazione
-
-1. Modifica il file `.env` con le tue credenziali email:
-
-```
-PORT=3000
-MONGODB_URI=mongodb://mongodb:27017/contact_db
-EMAIL_USER=your_email@gmail.com
-EMAIL_PASS=your_app_password
-```
-
-Nota: Per Gmail, dovrai utilizzare una "App Password" anziché la tua password normale.
-
-## Avvio Rapido
-
-Per avviare l'applicazione in container Docker:
+## Sviluppo
 
 ```bash
-# Clona il repository
-git clone <repository-url>
-cd simone-diaco-portfolio
-
-# Avvia i container
-docker-compose up -d
-```
-
-L'applicazione sarà disponibile su: http://localhost:3000
-
-## Sviluppo Locale
-
-Per eseguire l'applicazione localmente per lo sviluppo:
-
-```bash
-# Installa le dipendenze
+cp .env.example .env   # compila le credenziali SMTP
 npm install
-
-# Avvia il server di sviluppo
-npm run dev
+npm run dev            # http://localhost:3000, si riavvia quando cambi server.js
 ```
 
-## Personalizzazione
+Senza credenziali SMTP il sito funziona lo stesso: il form risponde 503.
 
-- Per aggiungere progetti, modificare la sezione corrispondente in `public/index.html`
-- Per cambiare i colori, modificare le variabili CSS in `public/css/style.css`
-- Per aggiungere lingue, aggiungere le traduzioni in `public/js/translations.js`
-- Per modificare le immagini, sostituire i file nella cartella `public/img/`
+## Produzione
 
-## Note di Implementazione
+```bash
+docker compose up -d --build
+```
 
-- Il server è sviluppato con Express.js e serve sia i file statici del frontend sia le API per il form di contatto
-- Il database utilizza MongoDB per salvare i messaggi del form di contatto
-- Il multilingua è implementato tramite JavaScript lato client
-
-## Licenza
-
-MIT
+- Il file `.env` viene letto da docker compose in fase di avvio e **non** viene copiato nell'immagine (vedi `.dockerignore`).
+- Se davanti c'è un reverse proxy che gestisce HTTPS, esponi la porta solo su `127.0.0.1` e imposta `TRUST_PROXY=1`, così il rate limit del form vede l'IP reale del client.
+- Opzionale: `SITE_URL=https://tuodominio.it` nel `.env` aggiunge i tag canonical/hreflang per Google.
+- Il form accetta 5 invii ogni 15 minuti per IP e ha un campo honeypot anti-bot. Le email arrivano a `RECIPIENT_EMAIL` con reply-to impostato sul mittente.

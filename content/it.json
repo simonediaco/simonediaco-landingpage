@@ -1,0 +1,273 @@
+{
+  "lang": "it",
+  "path": "/",
+  "meta": {
+    "title": "Simone Diaco — Fluid Developer",
+    "description": "Software Engineer e Technical Lead. Dai dati clinici alle interfacce, attraverso software, AI e infrastrutture."
+  },
+  "nav": {
+    "label": "Principale",
+    "forms": "Competenze",
+    "journey": "Percorso",
+    "contact": "Contatti",
+    "city": "Italia"
+  },
+  "hero": {
+    "eyebrow": [
+      "Technical Lead · Datawizard",
+      "Sanità digitale"
+    ],
+    "sub": "*Fluid* Developer. Non è lo stack a definire il mio lavoro. È il problema a definirne la forma.",
+    "scroll": "Scorri per esplorare",
+    "cursor": "Segui il flusso."
+  },
+  "brief": {
+    "label": "01 — In breve",
+    "text": "Ho iniziato nel web design. Oggi sono Software Engineer e Technical Lead in Datawizard, dove lavoro su progetti europei e nazionali di sanità digitale. Mi muovo tra dati clinici, interoperabilità, applicazioni e infrastrutture, combinando sviluppo e responsabilità tecniche. Non considero i confini tra queste discipline come confini del mio lavoro."
+  },
+  "forms": {
+    "title": "Molte forme. *Nessuna definitiva.*",
+    "label": "02 — Competenze",
+    "panels": [
+      {
+        "shape": "structure",
+        "title": "Data",
+        "tag": "Rendere confrontabile ciò che nasce diverso.",
+        "text": "Mappo dati clinici su modelli comuni e sviluppo processi ETL riusabili. In EHDEN e SYNTHEMA, questo significa rendere confrontabili informazioni provenienti da sistemi sanitari differenti.",
+        "chips": [
+          "Python",
+          "SQL",
+          "OMOP CDM",
+          "PostgreSQL",
+          "WhiteRabbit",
+          "Rabbit-in-a-Hat"
+        ]
+      },
+      {
+        "shape": "evolution",
+        "title": "AI",
+        "tag": "Un nuovo modo di lavorare sul codice.",
+        "text": "Integro strumenti AI nel processo di sviluppo, dall'analisi alla prototipazione e al confronto tra implementazioni. Sperimentazione e formazione accompagnano scelte tecniche consapevoli.",
+        "chips": [
+          "Claude Code",
+          "GitHub Copilot",
+          "Replit Agent",
+          "Google AI"
+        ]
+      },
+      {
+        "shape": "connection",
+        "title": "Backend",
+        "tag": "La logica dietro le connessioni.",
+        "text": "Sviluppo servizi e API con Python, Django e altri framework. Nei progetti sanitari utilizzo standard come HL7 FHIR per collegare applicazioni, dati e servizi eterogenei.",
+        "chips": [
+          "Python",
+          "Django",
+          "Node.js",
+          "HL7 FHIR",
+          "MongoDB",
+          "Redis"
+        ]
+      },
+      {
+        "shape": "interaction",
+        "title": "Frontend",
+        "tag": "Dalla complessità all'interazione.",
+        "text": "Sviluppo applicazioni mobile e interfacce web, dalle dashboard cliniche ai prodotti rivolti agli utenti. Traduco requisiti complessi in esperienze chiare, curando il rapporto tra funzionalità e usabilità.",
+        "chips": [
+          "Flutter",
+          "Dart",
+          "JavaScript",
+          "HTML",
+          "CSS"
+        ]
+      },
+      {
+        "shape": "orchestration",
+        "title": "DevOps",
+        "tag": "Il software, oltre il codice.",
+        "text": "Gestisco container, configurazione dei servizi, server e deployment. Considero le esigenze operative fin dalle prime fasi dello sviluppo, non soltanto al momento del rilascio.",
+        "chips": [
+          "Docker",
+          "Nginx",
+          "Git",
+          "Bash",
+          "Cloud"
+        ]
+      },
+      {
+        "shape": "undefined",
+        "title": "Undefined",
+        "tag": "La prossima forma non è ancora definita.",
+        "text": "Queste sono alcune delle forme che ho assunto. Non tutte quelle che posso assumere. Nuovi problemi, tecnologie e sfide continueranno a dare forma al mio percorso.",
+        "chips": []
+      }
+    ]
+  },
+  "marquee": {
+    "label": "Tecnologie",
+    "rows": [
+      [
+        "Python",
+        "JavaScript",
+        "Dart",
+        "SQL",
+        "Bash",
+        "HTML",
+        "CSS"
+      ],
+      [
+        "Django",
+        "Flutter",
+        "PostgreSQL",
+        "MongoDB",
+        "Docker",
+        "Redis",
+        "FHIR",
+        "OMOP",
+        "Node.js",
+        "Nginx",
+        "Git"
+      ]
+    ]
+  },
+  "journey": {
+    "label": "03 — Percorso",
+    "title": "Progetti, *non solo ruoli.*",
+    "intro": "In Datawizard dal 2019, come Technical Lead dal 2023. Lavoro su progetti di sanità digitale, tra sviluppo full stack, interoperabilità e coordinamento tecnico, senza abbandonare il codice.",
+    "projects": [
+      {
+        "years": "2025–2026",
+        "name": "Gravitate-Health",
+        "role": "Technical Lead · Progetto europeo",
+        "text": "Direzione tecnica e sviluppo di un'app mobile e una dashboard web nell'ambito dell'accesso alle informazioni sui medicinali.",
+        "chips": [
+          "Flutter",
+          "Dart",
+          "Dashboard web"
+        ]
+      },
+      {
+        "years": "2024–oggi",
+        "name": "SYNTHEMA",
+        "role": "Developer & Technical Lead · Progetto europeo",
+        "text": "Mapping di dataset clinici verso OMOP CDM e sviluppo di processi ETL a supporto della ricerca sulle malattie ematologiche rare e sui dati sintetici.",
+        "chips": [
+          "OMOP CDM",
+          "ETL",
+          "WhiteRabbit",
+          "Rabbit-in-a-Hat"
+        ]
+      },
+      {
+        "years": "2023–2024",
+        "name": "UNICOM",
+        "role": "Developer & Technical Lead · Progetto europeo",
+        "text": "Applicazioni e servizi backend per l'identificazione dei medicinali attraverso standard di interoperabilità sanitaria.",
+        "chips": [
+          "HL7 FHIR",
+          "Backend",
+          "Docker"
+        ]
+      },
+      {
+        "years": "2022",
+        "name": "HS Monitor",
+        "role": "Software Developer",
+        "text": "Sviluppo di servizi per una piattaforma dedicata a medici e pazienti nell'ambito della cardiologia e dell'ipertensione.",
+        "chips": [
+          "Piattaforma web",
+          "Servizi"
+        ]
+      },
+      {
+        "years": "2021–2022",
+        "name": "EHDEN",
+        "role": "Software Developer · Progetto europeo",
+        "text": "Sviluppo di software ETL per la conversione di dati sanitari nel modello OMOP CDM 5.3.1.",
+        "chips": [
+          "ETL",
+          "OMOP",
+          "SQL"
+        ]
+      },
+      {
+        "years": "2019–oggi",
+        "name": "Pharmanow",
+        "role": "Full Stack Developer",
+        "text": "Sviluppo di una piattaforma e-commerce per la farmacia online, dalle interfacce alla gestione dei dati.",
+        "chips": [
+          "Full stack",
+          "Database",
+          "Docker"
+        ]
+      },
+      {
+        "years": "2016–2019",
+        "name": "Web design",
+        "role": "Alsolved · Docta Comunicazione · ConSenso · DigiFe",
+        "text": "Siti web, landing page, identità visive e comunicazione digitale.",
+        "chips": [
+          "HTML",
+          "CSS",
+          "WordPress",
+          "Graphic Design",
+          "SEO"
+        ]
+      }
+    ],
+    "studiesLabel": "Studi e certificazioni",
+    "studiesTitle": "Formazione, *in parallelo al lavoro.*",
+    "studies": [
+      {
+        "years": "2021–2025",
+        "title": "Ingegneria informatica e dell'automazione",
+        "place": "Università eCampus"
+      },
+      {
+        "years": "2026",
+        "title": "Certificazioni AI",
+        "place": "Google AI Professional · Google AI Fundamentals · Anthropic Claude Code 101"
+      },
+      {
+        "years": "2019",
+        "title": "Java SE",
+        "place": "DSTech"
+      },
+      {
+        "years": "2015–2016",
+        "title": "Graphic Design / Web Design",
+        "place": "Istituto Cappellari"
+      }
+    ]
+  },
+  "contact": {
+    "label": "04 — Contatti",
+    "title": "Parliamo *del prossimo progetto.*",
+    "fields": {
+      "name": "Nome",
+      "email": "Email",
+      "message": "Messaggio",
+      "honeypot": "Non compilare"
+    },
+    "button": {
+      "idle": "Invia",
+      "sending": "Invio…",
+      "sent": "Inviato",
+      "retry": "Riprova"
+    },
+    "city": "Italia",
+    "msgs": {
+      "ok": "Messaggio ricevuto. A presto!",
+      "name": "Inserisci il tuo nome.",
+      "email": "Controlla l'indirizzo email.",
+      "message": "Scrivi almeno 10 caratteri.",
+      "tooMany": "Troppi invii. Riprova più tardi.",
+      "unavailable": "Il modulo non è disponibile al momento.",
+      "error": "Invio non riuscito. Scrivimi direttamente via email."
+    }
+  },
+  "footer": {
+    "tech": "GSAP · Lenis · WebGL2, senza framework"
+  }
+}
