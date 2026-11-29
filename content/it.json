@@ -23,7 +23,7 @@
   },
   "brief": {
     "label": "01 — In breve",
-    "text": "Ho iniziato nel web design. Oggi sono Software Engineer e Technical Lead in Datawizard, dove lavoro su progetti europei e nazionali di sanità digitale. Mi muovo tra dati clinici, interoperabilità, applicazioni e infrastrutture, combinando sviluppo e responsabilità tecniche. Non considero i confini tra queste discipline come confini del mio lavoro."
+    "text": "Non ho mai cercato di costruire il mio percorso attorno a una singola tecnologia. Mi interessa comprendere i sistemi nella loro interezza, esplorare nuove possibilità e trasformare problemi complessi in soluzioni concrete. Oggi, come Software Engineer e Technical Lead in Datawizard, porto questo approccio nei progetti europei e nazionali nel settore della sanità digitale."
   },
   "forms": {
     "title": "Molte forme. *Nessuna definitiva.*",
@@ -217,7 +217,7 @@
       }
     ],
     "studiesLabel": "Studi e certificazioni",
-    "studiesTitle": "Formazione, *in parallelo al lavoro.*",
+    "studiesTitle": "Imparare. Evolvere. *Ricominciare.*",
     "studies": [
       {
         "years": "2021–2025",
@@ -266,8 +266,5 @@
       "unavailable": "Il modulo non è disponibile al momento.",
       "error": "Invio non riuscito. Scrivimi direttamente via email."
     }
-  },
-  "footer": {
-    "tech": "GSAP · Lenis · WebGL2, senza framework"
   }
 }

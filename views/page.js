@@ -168,7 +168,6 @@ ${t.journey.studies.map((s) => `        <li><span class="mono">${esc(s.years)}</
 
 <footer class="mono">
   <span>© ${new Date().getFullYear()} Simone Diaco</span>
-  <span>${esc(t.footer.tech)}</span>
 </footer>
 
 <script type="application/json" id="i18n">${clientData}</script>

@@ -23,7 +23,7 @@
   },
   "brief": {
     "label": "01 — In brief",
-    "text": "I started out in web design. Today I'm a Software Engineer and Technical Lead at Datawizard, working on European and national digital health projects. My work spans clinical data, interoperability, applications and infrastructure, combining hands-on development with technical leadership. I don't see the boundaries between these disciplines as limits to my work."
+    "text": "I've never built my career around a single technology. I'm interested in understanding systems as a whole, exploring new possibilities and turning complex problems into practical solutions. Today, as a Software Engineer and Technical Lead at Datawizard, I bring this approach to European and national projects in the digital health sector."
   },
   "forms": {
     "title": "Many shapes. *None permanent.*",
@@ -217,7 +217,7 @@
       }
     ],
     "studiesLabel": "Education & certifications",
-    "studiesTitle": "Learning *alongside work.*",
+    "studiesTitle": "Learn. Evolve. *Repeat.*",
     "studies": [
       {
         "years": "2021–2025",
@@ -266,8 +266,5 @@
       "unavailable": "The form is currently unavailable.",
       "error": "Message not sent. Please email me directly."
     }
-  },
-  "footer": {
-    "tech": "GSAP · Lenis · WebGL2, no framework"
   }
 }
