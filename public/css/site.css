@@ -76,11 +76,14 @@ section{position:relative;padding:0 var(--pad)}
 .forms-head h2{font-size:clamp(1.6rem,3.2vw,3rem);font-weight:300;line-height:1;letter-spacing:-.02em}
 .forms-head h2 em{color:var(--pink)}
 .forms-head .mono{color:var(--dim)}
+.forms-sub{color:var(--dim);font-size:clamp(.95rem,1.1vw,1.1rem);line-height:1.45;max-width:56ch;margin-top:12px}
 .forms-panels{position:relative;align-self:stretch;min-height:360px}
 .form-panel{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;visibility:hidden}
 .form-panel>*{flex-shrink:0}
 .form-panel .idx{color:var(--dim)}
-.form-panel h3{font-size:clamp(2.8rem,6.4vw,7.5rem);line-height:.95;font-weight:700;font-variation-settings:'wdth' 115;letter-spacing:-.03em;text-transform:uppercase;margin:10px 0 14px;overflow:hidden;white-space:nowrap;padding-bottom:.04em}
+.form-panel h3{font-size:clamp(2.8rem,6.4vw,7.5rem);line-height:.95;font-weight:700;font-variation-settings:'wdth' 115;letter-spacing:-.03em;text-transform:uppercase;margin:10px 0 14px;overflow:hidden;padding-bottom:.04em}
+/* titles keep one size for all panels; multi-word titles ("Yet to come") may wrap between words */
+.form-panel h3 .w{white-space:nowrap}
 .form-panel h3 span{display:inline-block}
 .form-panel .tag{font-family:var(--serif);font-style:italic;font-size:clamp(1.3rem,2.1vw,2rem);color:var(--amber);margin-bottom:14px}
 .form-panel p{max-width:42ch;color:var(--dim);font-size:clamp(.98rem,1.1vw,1.1rem);line-height:1.5;font-weight:350}
@@ -165,10 +168,9 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;paddin
 
 @media (max-width:860px){
   .nav ul{display:none}
-  .nav-clock{display:none}
   .hero{padding-top:96px}
   .hero .anchor{right:24%;top:24%}
-  .hero-main{align-self:end;padding-bottom:6vh}
+  .hero-main{align-self:center}
   .hero-title{font-size:25vw;line-height:.86}
   .hero-title .line:nth-child(2){padding-left:0}
   .hero-sub{font-size:1.1rem}
@@ -176,6 +178,7 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;paddin
   .forms-head{flex-direction:column;align-items:flex-start;gap:10px}
   .forms{padding-top:76px;padding-bottom:20px}
   .forms-head h2{font-size:1.5rem}
+  .forms-sub{font-size:.88rem;margin-top:8px}
   .forms-panels{min-height:0;align-self:start;margin-top:18px}
   .form-panel .tag{font-size:1.2rem;margin-bottom:8px}
   .form-panel p{font-size:.92rem;line-height:1.45}

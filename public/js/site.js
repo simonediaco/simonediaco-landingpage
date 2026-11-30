@@ -6,11 +6,6 @@ ScrollTrigger.config({ ignoreMobileResize: true });   // no re-layout when the m
 const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const TOUCH = matchMedia('(hover: none)').matches;
 
-/* ---------- clock ---------- */
-const clock = document.getElementById('clock');
-const tick = () => clock.textContent = new Intl.DateTimeFormat(I18N.lang === 'en' ? 'en-GB' : 'it-IT',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Rome'}).format(new Date());
-tick(); setInterval(tick, 15000);
-
 /* ---------- Lenis + GSAP ---------- */
 let lenis = null;
 if (!REDUCED) {
@@ -62,12 +57,16 @@ document.querySelectorAll('[data-scene]').forEach(s => {
   sceneAnchor[s.dataset.scene] = s.querySelector('.anchor');
 });
 const dropBtn = document.getElementById('dropBtn');
+const heroTitle = document.querySelector('.hero-title');
 const center = (el) => { const r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
 
 /* Scene layouts: each returns target [x, y, r] for ball i at time t (CSS px). */
 const L = {
   hero(i, t, W, H, S) {
-    let [cx, cy] = center(sceneAnchor.hero);
+    // phones: anchor the drop to the name itself, so it passes behind the letters and inverts them
+    // (mix-blend-mode: difference on the title), like on tablet/desktop
+    let [cx, cy] = W < 860 ? (() => { const r = heroTitle.getBoundingClientRect(); return [r.left + r.width * .64, r.top + r.height * .5]; })()
+                           : center(sceneAnchor.hero);
     if (mouse.active) { cx += (mouse.x - cx) * .1; cy += (mouse.y - cy) * .1; }
     if (i === 14) { const a = t * .35; return [cx + Math.cos(a) * S * .36, cy + Math.sin(a) * S * .3, S * .035]; }
     const a = i / 14 * Math.PI * 2 + t * .12 + Math.sin(t * .3 + i) * .4;
@@ -512,7 +511,8 @@ function fitTitles() {
   const hs = [...document.querySelectorAll('.form-panel h3')];
   hs.forEach(h => h.style.fontSize = '');
   let k = 1;
-  hs.forEach(h => { const w = h.firstElementChild.scrollWidth; if (w > h.clientWidth) k = Math.min(k, h.clientWidth / w); });
+  // size is driven by the longest single word, so multi-word titles wrap instead of shrinking every title
+  hs.forEach(h => { const w = Math.max(...[...h.querySelectorAll('.w')].map(s => s.offsetWidth)); if (w > h.clientWidth) k = Math.min(k, h.clientWidth / w); });
   if (k < 1) { const fs = parseFloat(getComputedStyle(hs[0]).fontSize) * k * .97; hs.forEach(h => h.style.fontSize = fs + 'px'); }
   const box = document.querySelector('.forms-panels');
   box.style.minHeight = '';

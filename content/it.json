@@ -8,10 +8,9 @@
   },
   "nav": {
     "label": "Principale",
-    "forms": "Competenze",
+    "forms": "Forme",
     "journey": "Percorso",
-    "contact": "Contatti",
-    "city": "Italia"
+    "contact": "Contatti"
   },
   "hero": {
     "eyebrow": [
@@ -19,7 +18,7 @@
       "Sanità digitale"
     ],
     "sub": "*Fluid* Developer. Non è lo stack a definire il mio lavoro. È il problema a definirne la forma.",
-    "scroll": "Scorri per esplorare",
+    "scroll": "Scorri per esplorare.",
     "cursor": "Segui il flusso."
   },
   "brief": {
@@ -27,14 +26,14 @@
     "text": "Non ho mai cercato di costruire il mio percorso attorno a una singola tecnologia. Mi interessa comprendere i sistemi nella loro interezza, esplorare nuove possibilità e trasformare problemi complessi in soluzioni concrete. Oggi, come Software Engineer e Technical Lead in Datawizard, porto questo approccio nei progetti europei e nazionali nel settore della sanità digitale."
   },
   "forms": {
-    "title": "Molte forme. *Nessuna definitiva.*",
+    "title": "L'evoluzione *prende forma.*",
     "label": "02 — Competenze",
     "panels": [
       {
         "shape": "structure",
         "title": "Data",
         "tag": "Rendere confrontabile ciò che nasce diverso.",
-        "text": "Mappo dati clinici su modelli comuni e sviluppo processi ETL riusabili. In EHDEN e SYNTHEMA, questo significa rendere confrontabili informazioni provenienti da sistemi sanitari differenti.",
+        "text": "Modellazione, trasformazione e armonizzazione di dati complessi. Progettazione di processi ETL e adozione di standard comuni per garantire coerenza, interoperabilità e accessibilità dei dati clinici.",
         "chips": [
           "Python",
           "SQL",
@@ -47,8 +46,8 @@
       {
         "shape": "evolution",
         "title": "AI",
-        "tag": "Un nuovo modo di lavorare sul codice.",
-        "text": "Integro strumenti AI nel processo di sviluppo, dall'analisi alla prototipazione e al confronto tra implementazioni. Sperimentazione e formazione accompagnano scelte tecniche consapevoli.",
+        "tag": "Un nuovo approccio allo sviluppo.",
+        "text": "Integrazione dell'intelligenza artificiale nei processi di sviluppo software, attraverso strumenti agentici, prototipazione assistita e sperimentazione di nuovi workflow.",
         "chips": [
           "Claude Code",
           "GitHub Copilot",
@@ -60,7 +59,7 @@
         "shape": "connection",
         "title": "Backend",
         "tag": "La logica dietro le connessioni.",
-        "text": "Sviluppo servizi e API con Python, Django e altri framework. Nei progetti sanitari utilizzo standard come HL7 FHIR per collegare applicazioni, dati e servizi eterogenei.",
+        "text": "Progettazione e sviluppo di architetture backend, API e servizi applicativi. Integrazione di sistemi eterogenei, con particolare attenzione a scalabilità, interoperabilità e gestione dei dati.",
         "chips": [
           "Python",
           "Django",
@@ -74,8 +73,9 @@
         "shape": "interaction",
         "title": "Frontend",
         "tag": "Dalla complessità all'interazione.",
-        "text": "Sviluppo applicazioni mobile e interfacce web, dalle dashboard cliniche ai prodotti rivolti agli utenti. Traduco requisiti complessi in esperienze chiare, curando il rapporto tra funzionalità e usabilità.",
+        "text": "Sviluppo di interfacce web e applicazioni mobile, con attenzione all'usabilità, alle prestazioni e alla qualità dell'esperienza utente. Dalle dashboard interattive alle applicazioni multipiattaforma.",
         "chips": [
+          "React",
           "Flutter",
           "Dart",
           "JavaScript",
@@ -87,7 +87,7 @@
         "shape": "orchestration",
         "title": "DevOps",
         "tag": "Il software, oltre il codice.",
-        "text": "Gestisco container, configurazione dei servizi, server e deployment. Considero le esigenze operative fin dalle prime fasi dello sviluppo, non soltanto al momento del rilascio.",
+        "text": "Gestione delle infrastrutture, containerizzazione e deployment delle applicazioni. Configurazione degli ambienti e automazione dei processi lungo il ciclo di vita del software.",
         "chips": [
           "Docker",
           "Nginx",
@@ -98,12 +98,13 @@
       },
       {
         "shape": "undefined",
-        "title": "Undefined",
-        "tag": "La prossima forma non è ancora definita.",
-        "text": "Queste sono alcune delle forme che ho assunto. Non tutte quelle che posso assumere. Nuovi problemi, tecnologie e sfide continueranno a dare forma al mio percorso.",
+        "title": "Yet to come",
+        "tag": "La prossima forma deve ancora prendere vita.",
+        "text": "Le competenze acquisite sono il punto di partenza, non il punto di arrivo. Ogni nuova sfida è un'occasione per ampliare ciò che è possibile.",
         "chips": []
       }
-    ]
+    ],
+    "subtitle": "Ogni nuova competenza amplia le possibilità, senza sostituire quelle già acquisite."
   },
   "marquee": {
     "label": "Tecnologie",
@@ -134,26 +135,58 @@
   },
   "journey": {
     "label": "03 — Percorso",
-    "title": "Progetti, *non solo ruoli.*",
-    "intro": "In Datawizard dal 2019, come Technical Lead dal 2023. Lavoro su progetti di sanità digitale, tra sviluppo full stack, interoperabilità e coordinamento tecnico, senza abbandonare il codice.",
+    "title": "Progetti *selezionati.*",
+    "intro": "Una selezione dei progetti più significativi del mio percorso professionale.",
     "projects": [
       {
-        "years": "2025–2026",
-        "name": "Gravitate-Health",
-        "role": "Technical Lead · Progetto europeo",
-        "text": "Direzione tecnica e sviluppo di un'app mobile e una dashboard web nell'ambito dell'accesso alle informazioni sui medicinali.",
+        "years": "2026–oggi",
+        "name": "ON-COME",
+        "program": "EU4Health",
+        "text": "Sviluppo di una piattaforma clinica per il supporto multidisciplinare in oncologia pediatrica, basata su un'architettura federata per la gestione sicura dei dati e la condivisione di statistiche anonime.",
         "chips": [
-          "Flutter",
-          "Dart",
-          "Dashboard web"
+          "Keycloak",
+          "Kubernetes",
+          "Federated Architecture",
+          "Common Data Model",
+          "Data Privacy"
         ]
       },
       {
         "years": "2024–oggi",
-        "name": "SYNTHEMA",
-        "role": "Developer & Technical Lead · Progetto europeo",
-        "text": "Mapping di dataset clinici verso OMOP CDM e sviluppo di processi ETL a supporto della ricerca sulle malattie ematologiche rare e sui dati sintetici.",
+        "name": "xShare",
+        "program": "Horizon Europe",
+        "text": "Sviluppo di una piattaforma di armonizzazione dei dati sanitari, con pipeline ETL per la conversione in HL7 FHIR, normalizzazione delle terminologie cliniche ed esplorazione delle risorse generate.",
         "chips": [
+          "Python",
+          "Django",
+          "HL7 FHIR R4",
+          "ETL",
+          "SNOMED CT",
+          "LOINC",
+          "ATC",
+          "ICD-O-3"
+        ]
+      },
+      {
+        "years": "2025–2026",
+        "name": "Gravitate-Health",
+        "program": "Horizon 2020",
+        "text": "Direzione tecnica e sviluppo di un'applicazione mobile e di una dashboard web nell'ambito dell'accesso alle informazioni sui medicinali e della sanità digitale.",
+        "chips": [
+          "Flutter",
+          "Dart",
+          "React",
+          "Firebase",
+          "Digital Health"
+        ]
+      },
+      {
+        "years": "2024–2026",
+        "name": "SYNTHEMA",
+        "program": "Horizon Europe",
+        "text": "Armonizzazione di dataset clinici attraverso il Common Data Model OMOP e sviluppo di pipeline ETL a supporto della ricerca sulle malattie ematologiche rare e della generazione di dati sintetici.",
+        "chips": [
+          "Python",
           "OMOP CDM",
           "ETL",
           "WhiteRabbit",
@@ -163,57 +196,29 @@
       {
         "years": "2023–2024",
         "name": "UNICOM",
-        "role": "Developer & Technical Lead · Progetto europeo",
-        "text": "Applicazioni e servizi backend per l'identificazione dei medicinali attraverso standard di interoperabilità sanitaria.",
+        "program": "Horizon 2020",
+        "text": "Sviluppo di applicazioni e servizi backend per l'identificazione dei medicinali a livello internazionale, attraverso standard di interoperabilità sanitaria e modelli strutturati per la rappresentazione delle informazioni farmaceutiche.",
         "chips": [
           "HL7 FHIR",
+          "IDMP",
+          "HAPI FHIR",
           "Backend",
           "Docker"
         ]
       },
       {
-        "years": "2022",
-        "name": "HS Monitor",
-        "role": "Software Developer",
-        "text": "Sviluppo di servizi per una piattaforma dedicata a medici e pazienti nell'ambito della cardiologia e dell'ipertensione.",
-        "chips": [
-          "Piattaforma web",
-          "Servizi"
-        ]
-      },
-      {
-        "years": "2021–2022",
-        "name": "EHDEN",
-        "role": "Software Developer · Progetto europeo",
-        "text": "Sviluppo di software ETL per la conversione di dati sanitari nel modello OMOP CDM 5.3.1.",
-        "chips": [
-          "ETL",
-          "OMOP",
-          "SQL"
-        ]
-      },
-      {
-        "years": "2019–oggi",
+        "years": "2019–2024",
         "name": "Pharmanow",
-        "role": "Full Stack Developer",
-        "text": "Sviluppo di una piattaforma e-commerce per la farmacia online, dalle interfacce alla gestione dei dati.",
+        "program": "",
+        "text": "Progettazione, sviluppo e gestione di una piattaforma e-commerce farmaceutica, con integrazione di sistemi di pagamento, cataloghi di prodotti, servizi logistici e infrastrutture applicative.",
         "chips": [
-          "Full stack",
-          "Database",
-          "Docker"
-        ]
-      },
-      {
-        "years": "2016–2019",
-        "name": "Web design",
-        "role": "Alsolved · Docta Comunicazione · ConSenso · DigiFe",
-        "text": "Siti web, landing page, identità visive e comunicazione digitale.",
-        "chips": [
-          "HTML",
-          "CSS",
-          "WordPress",
-          "Graphic Design",
-          "SEO"
+          "Python",
+          "Django",
+          "MySQL",
+          "MongoDB",
+          "Redis",
+          "Docker",
+          "E-commerce"
         ]
       }
     ],

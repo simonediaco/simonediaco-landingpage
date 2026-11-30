@@ -31,7 +31,9 @@ function jsonLd(t, abs, langs, modified) {
     knowsAbout: [
       'OMOP CDM', 'HL7 FHIR', 'HAPI FHIR', 'ETL', 'Healthcare interoperability', 'Clinical data',
       'Digital health', 'Synthetic data', 'Python', 'Django', 'Node.js', 'PostgreSQL', 'MongoDB',
-      'Flutter', 'Dart', 'JavaScript', 'Docker', 'DevOps', 'AI-assisted software development',
+      'Flutter', 'Dart', 'JavaScript', 'React', 'Docker', 'Kubernetes', 'Keycloak', 'DevOps',
+      'SNOMED CT', 'LOINC', 'IDMP', 'Federated data architecture', 'European Health Data Space',
+      'AI-assisted software development',
     ],
   };
   const graph = [
@@ -111,7 +113,6 @@ ${langs.filter((l) => l.lang !== t.lang).map((l) => `<meta property="og:locale:a
     <li><a href="#contatti">${esc(t.nav.contact)}</a></li>
   </ul>
   <div class="nav-end">
-    <span class="nav-clock">${esc(t.nav.city)} — <span id="clock">--:--</span></span>
     <span class="langs">${langs.map((l) => `<a href="${l.path}" hreflang="${l.lang}" lang="${l.lang}"${l.lang === t.lang ? ' aria-current="page"' : ''}>${l.lang.toUpperCase()}</a>`).join('<i>/</i>')}</span>
   </div>
 </nav>
@@ -142,13 +143,16 @@ ${langs.filter((l) => l.lang !== t.lang).map((l) => `<meta property="og:locale:a
 
   <section class="forms" id="forme" data-scene="forms">
     <header class="forms-head">
-      <h2>${rich(t.forms.title)}</h2>
+      <div class="forms-title">
+        <h2>${rich(t.forms.title)}</h2>
+        ${t.forms.subtitle ? `<p class="forms-sub">${rich(t.forms.subtitle)}</p>` : ''}
+      </div>
       <span class="mono">${esc(t.forms.label)}</span>
     </header>
 
     <div class="forms-panels">
 ${t.forms.panels.map((p, i) => `      <article class="form-panel" data-shape="${esc(p.shape)}">
-        <h3><span>${esc(p.title)}</span></h3>
+        <h3><span>${p.title.split(' ').map((w) => `<span class="w">${esc(w)}</span>`).join(' ')}</span></h3>
         <p class="tag">${rich(p.tag)}</p>
         <p>${rich(p.text)}</p>
         ${chips(p.chips)}
@@ -182,7 +186,7 @@ ${t.marquee.rows.map((row, r) => `    <div class="mq-row" data-dir="${r % 2 ? -1
     <ol class="projects">
 ${t.journey.projects.map((p) => `      <li class="proj">
         <span class="proj-years mono">${esc(p.years)}</span>
-        <div><h3 class="proj-name">${esc(p.name)}</h3><span class="proj-role mono">${esc(p.role)}</span></div>
+        <div><h3 class="proj-name">${esc(p.name)}</h3>${p.program ? `<span class="proj-role mono">${esc(p.program)}</span>` : ''}</div>
         <div class="proj-body">
           <p class="proj-desc">${rich(p.text)}</p>
           ${chips(p.chips)}
