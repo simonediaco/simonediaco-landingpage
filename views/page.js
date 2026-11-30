@@ -126,7 +126,7 @@ ${langs.filter((l) => l.lang !== t.lang).map((l) => `<meta property="og:locale:a
         <span class="line" data-pressure>Simone</span>
         <span class="line" data-pressure>Diaco</span>
       </h1>
-      <p class="hero-sub">${rich(t.hero.sub)}</p>
+      <p class="hero-sub">${t.hero.sub.split('\n').map((l, i) => (i ? `<span class="nb">${rich(l)}</span>` : rich(l))).join('<br>')}</p>
     </div>
     <div class="hero-foot mono">
       <span class="scroll-cue"><i></i>${esc(t.hero.scroll)}</span>

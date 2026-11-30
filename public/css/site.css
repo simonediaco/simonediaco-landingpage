@@ -52,8 +52,12 @@ section{position:relative;padding:0 var(--pad)}
 .hero-title{font-size:clamp(4.2rem,17vw,17rem);line-height:.82;letter-spacing:-.035em;font-weight:200;text-transform:uppercase;mix-blend-mode:difference;color:#fff;user-select:none}
 .hero-title .line{display:block;white-space:nowrap}
 .hero-title .line:nth-child(2){padding-left:clamp(0px,9vw,180px)}
-.hero-title .ch{display:inline-block;font-variation-settings:'wght' 200,'wdth' 80;will-change:font-variation-settings}
-.hero-sub{max-width:30ch;font-size:clamp(1.15rem,1.7vw,1.6rem);line-height:1.3;margin-top:clamp(22px,3vw,40px);color:var(--ink)}
+/* mix-blend-mode only blends with the WebGL canvas when the blended element has its own compositing layer
+   (mobile WebKit/Chromium); without this the inversion disappears once the intro animation ends */
+.hero-title,.drop-btn{will-change:transform}
+.hero-title .ch{display:inline-block;font-variation-settings:'wght' 200,'wdth' 80}
+.hero-sub .nb{white-space:nowrap}   /* a line in the hero subtitle never breaks */
+.hero-sub{max-width:none;font-size:clamp(1.15rem,1.7vw,1.6rem);line-height:1.3;margin-top:clamp(22px,3vw,40px);color:var(--ink)}
 .hero-sub em{font-size:1.25em;color:var(--cyan)}
 .hero-foot{display:flex;justify-content:space-between;color:var(--dim);gap:20px}
 .hero-foot .scroll-cue{display:flex;align-items:center;gap:10px}
@@ -76,7 +80,7 @@ section{position:relative;padding:0 var(--pad)}
 .forms-head h2{font-size:clamp(1.6rem,3.2vw,3rem);font-weight:300;line-height:1;letter-spacing:-.02em}
 .forms-head h2 em{color:var(--pink)}
 .forms-head .mono{color:var(--dim)}
-.forms-sub{color:var(--dim);font-size:clamp(.95rem,1.1vw,1.1rem);line-height:1.45;max-width:56ch;margin-top:12px}
+.forms-sub{color:var(--dim);font-size:clamp(.95rem,1.1vw,1.1rem);line-height:1.45;margin-top:12px;white-space:nowrap}   /* one line on desktop */
 .forms-panels{position:relative;align-self:stretch;min-height:360px}
 .form-panel{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;visibility:hidden}
 .form-panel>*{flex-shrink:0}
@@ -173,12 +177,12 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;paddin
   .hero-main{align-self:center}
   .hero-title{font-size:25vw;line-height:.86}
   .hero-title .line:nth-child(2){padding-left:0}
-  .hero-sub{font-size:1.1rem}
+  .hero-sub{font-size:min(1.1rem,4.4vw)}   /* shrinks on very narrow phones so the unbroken line still fits */
   .forms{grid-template-columns:1fr;grid-template-rows:auto auto 1fr auto;padding-top:84px}
   .forms-head{flex-direction:column;align-items:flex-start;gap:10px}
   .forms{padding-top:76px;padding-bottom:20px}
   .forms-head h2{font-size:1.5rem}
-  .forms-sub{font-size:.88rem;margin-top:8px}
+  .forms-sub{font-size:.88rem;margin-top:8px;white-space:normal}
   .forms-panels{min-height:0;align-self:start;margin-top:18px}
   .form-panel .tag{font-size:1.2rem;margin-bottom:8px}
   .form-panel p{font-size:.92rem;line-height:1.45}

@@ -41,6 +41,8 @@ app.use(helmet({
       frameAncestors: ["'none'"],
       objectSrc: ["'none'"],
       baseUri: ["'self'"],
+      // HTTPS is enforced by the proxy + HSTS; this directive only broke plain-http testing (Safari applies it to localhost/LAN)
+      upgradeInsecureRequests: null,
     },
   },
 }));

@@ -421,7 +421,9 @@ document.fonts.ready.then(() => {
 
   // intro
   gsap.timeline({ defaults: { ease: 'expo.out' } })
-    .from('.hero-title .ch', { yPercent: 110, rotate: 8, opacity: 0, duration: 1.6, stagger: .045 })
+    // clearProps: leftover transforms keep each letter on its own compositing layer, and mobile WebKit/Chromium
+    // then stop blending the title (mix-blend-mode: difference) with the liquid canvas behind it
+    .from('.hero-title .ch', { yPercent: 110, rotate: 8, opacity: 0, duration: 1.6, stagger: .045, clearProps: 'transform,opacity' })
     .from('.hero .eyebrow span, .hero-sub, .hero-foot', { y: 24, opacity: 0, duration: 1.2, stagger: .08 }, '-=1.1')
     .from('.nav', { opacity: 0, duration: 1 }, '<');
 
