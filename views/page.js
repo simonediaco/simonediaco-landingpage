@@ -11,8 +11,42 @@ const SOCIAL = [
   ['Instagram', 'https://www.instagram.com/simone_diaco/'],
 ];
 const pad = (n) => String(n).padStart(2, '0');
+const OG_LOCALE = { it: 'it_IT', en: 'en_GB' };
 
-module.exports = function page(t, { siteUrl = '', langs = [] } = {}) {
+// Structured data (schema.org) so search engines understand who this page is about and which topics it covers.
+function jsonLd(t, abs, langs, modified) {
+  const site = abs('/');
+  const person = {
+    '@type': 'Person',
+    '@id': `${site}#person`,
+    name: 'Simone Diaco',
+    url: site,
+    image: abs('/assets/og-image.png'),
+    jobTitle: ['Software Engineer', 'Technical Lead'],
+    description: t.meta.description,
+    worksFor: { '@type': 'Organization', name: 'Datawizard' },
+    alumniOf: { '@type': 'CollegeOrUniversity', name: 'Università degli Studi eCampus' },
+    address: { '@type': 'PostalAddress', addressCountry: 'IT' },
+    sameAs: SOCIAL.map(([, url]) => url),
+    knowsAbout: [
+      'OMOP CDM', 'HL7 FHIR', 'HAPI FHIR', 'ETL', 'Healthcare interoperability', 'Clinical data',
+      'Digital health', 'Synthetic data', 'Python', 'Django', 'Node.js', 'PostgreSQL', 'MongoDB',
+      'Flutter', 'Dart', 'JavaScript', 'Docker', 'DevOps', 'AI-assisted software development',
+    ],
+  };
+  const graph = [
+    person,
+    { '@type': 'WebSite', '@id': `${site}#website`, url: site, name: 'Simone Diaco — Fluid Developer',
+      inLanguage: langs.map((l) => l.lang), publisher: { '@id': `${site}#person` } },
+    { '@type': 'ProfilePage', '@id': `${abs(t.path)}#page`, url: abs(t.path), name: t.meta.title,
+      description: t.meta.description, inLanguage: t.lang, isPartOf: { '@id': `${site}#website` },
+      ...(modified ? { dateModified: modified } : {}),
+      mainEntity: { '@id': `${site}#person` } },
+  ];
+  return JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c');
+}
+
+module.exports = function page(t, { siteUrl = '', langs = [], modified = '', verification = '', noindex = false } = {}) {
   const abs = (p) => (siteUrl ? siteUrl.replace(/\/$/, '') + p : p);
   const total = pad(t.forms.panels.length);
   // data the browser script needs (form messages, shape names); "<" escaped so it can't close the tag
@@ -30,16 +64,38 @@ module.exports = function page(t, { siteUrl = '', langs = [] } = {}) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(t.meta.title)}</title>
 <meta name="description" content="${esc(t.meta.description)}">
-<meta property="og:title" content="${esc(t.meta.title)}">
-<meta property="og:description" content="${esc(t.meta.description)}">
-<meta property="og:type" content="website">
+<meta name="author" content="Simone Diaco">
+${t.meta.keywords ? `<meta name="keywords" content="${esc(t.meta.keywords)}">` : ''}
+<meta name="robots" content="${noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1'}">
+${verification ? `<meta name="google-site-verification" content="${esc(verification)}">` : ''}
+<meta name="theme-color" content="#07070b">
 ${siteUrl ? `<link rel="canonical" href="${esc(abs(t.path))}">
 ${langs.map((l) => `<link rel="alternate" hreflang="${l.lang}" href="${esc(abs(l.path))}">`).join('\n')}
 <link rel="alternate" hreflang="x-default" href="${esc(abs('/'))}">` : ''}
-<link rel="icon" href="/assets/favicon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Simone Diaco">
+<meta property="og:title" content="${esc(t.meta.title)}">
+<meta property="og:description" content="${esc(t.meta.description)}">
+<meta property="og:url" content="${esc(abs(t.path))}">
+<meta property="og:image" content="${esc(abs('/assets/og-image.png'))}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Simone Diaco — Fluid Developer">
+<meta property="og:locale" content="${OG_LOCALE[t.lang] || t.lang}">
+${langs.filter((l) => l.lang !== t.lang).map((l) => `<meta property="og:locale:alternate" content="${OG_LOCALE[l.lang] || l.lang}">`).join('\n')}
+<meta property="profile:first_name" content="Simone">
+<meta property="profile:last_name" content="Diaco">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${esc(t.meta.title)}">
+<meta name="twitter:description" content="${esc(t.meta.description)}">
+<meta name="twitter:image" content="${esc(abs('/assets/og-image.png'))}">
+<script type="application/ld+json">${jsonLd(t, abs, langs, modified)}</script>
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/fonts/anybody/anybody-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/fonts.css">
 <link rel="stylesheet" href="/vendor/lenis/lenis.css">
 <link rel="stylesheet" href="/css/site.css">
 </head>

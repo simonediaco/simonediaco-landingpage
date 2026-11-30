@@ -38,5 +38,8 @@ docker compose up -d --build
 
 - Il file `.env` viene letto da docker compose in fase di avvio e **non** viene copiato nell'immagine (vedi `.dockerignore`).
 - Se davanti c'è un reverse proxy che gestisce HTTPS, esponi la porta solo su `127.0.0.1` e imposta `TRUST_PROXY=1`, così il rate limit del form vede l'IP reale del client.
-- Opzionale: `SITE_URL=https://tuodominio.it` nel `.env` aggiunge i tag canonical/hreflang per Google.
+- `SITE_URL=https://simonediaco.com` nel `.env` attiva canonical, hreflang, `sitemap.xml`, il redirect `www` → dominio e gli URL assoluti di Open Graph.
+- Opzionale: `GOOGLE_SITE_VERIFICATION=<token>` aggiunge il meta tag di verifica di Google Search Console (in alternativa al record DNS).
+- SEO: meta e testi in `content/*.json`, dati strutturati (Person, WebSite, ProfilePage) generati in `views/page.js`, `robots.txt` e `sitemap.xml` generati dal server.
+- I font sono self-hosted (pacchetti `@fontsource`, serviti su `/fonts`): nessuna richiesta a Google Fonts.
 - Il form accetta 5 invii ogni 15 minuti per IP e ha un campo honeypot anti-bot. Le email arrivano a `RECIPIENT_EMAIL` con reply-to impostato sul mittente.

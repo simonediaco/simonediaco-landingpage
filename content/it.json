@@ -2,8 +2,9 @@
   "lang": "it",
   "path": "/",
   "meta": {
-    "title": "Simone Diaco — Fluid Developer",
-    "description": "Software Engineer e Technical Lead. Dai dati clinici alle interfacce, attraverso software, AI e infrastrutture."
+    "title": "Simone Diaco — Fluid Developer | OMOP, FHIR, sanità digitale",
+    "description": "Software Engineer e Technical Lead nella sanità digitale: dati clinici su OMOP CDM, interoperabilità HL7 FHIR, ETL, backend Python e Django, app Flutter.",
+    "keywords": "Simone Diaco, Fluid Developer, Software Engineer, Technical Lead, OMOP CDM, HL7 FHIR, ETL, interoperabilità sanitaria, dati clinici, sanità digitale, Python, Django, Flutter"
   },
   "nav": {
     "label": "Principale",

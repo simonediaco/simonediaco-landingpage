@@ -6,6 +6,7 @@ const express = require('express');
 const helmet = require('helmet');
 const { rateLimit } = require('express-rate-limit');
 const nodemailer = require('nodemailer');
+const compression = require('compression');
 
 const {
   PORT = 3000,
@@ -15,7 +16,8 @@ const {
   EMAIL_USER,
   EMAIL_PASSWORD,
   RECIPIENT_EMAIL,
-  SITE_URL = '',          // e.g. https://simonediaco.it — enables canonical/hreflang tags
+  SITE_URL = '',          // e.g. https://simonediaco.com — enables canonical/hreflang tags, sitemap
+  GOOGLE_SITE_VERIFICATION = '',   // optional: token from Google Search Console (HTML tag method)
   NODE_ENV,
 } = process.env;
 
@@ -31,8 +33,8 @@ app.use(helmet({
     directives: {
       defaultSrc: ["'self'"],
       scriptSrc: ["'self'"],
-      styleSrc: ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com'],
-      fontSrc: ["'self'", 'https://fonts.gstatic.com'],
+      styleSrc: ["'self'", "'unsafe-inline'"],
+      fontSrc: ["'self'"],
       imgSrc: ["'self'", 'data:'],
       connectSrc: ["'self'"],
       formAction: ["'self'"],
@@ -42,23 +44,53 @@ app.use(helmet({
     },
   },
 }));
+app.use(compression());
+
+/* ---------- one canonical host: www.<domain> → <domain> (301) ---------- */
+const siteBase = SITE_URL.replace(/\/$/, '');
+const siteHost = siteBase ? new URL(siteBase).hostname : '';
+if (siteHost) {
+  app.use((req, res, next) => (req.hostname === `www.${siteHost}` ? res.redirect(301, siteBase + req.originalUrl) : next()));
+}
 
 /* ---------- pages: one per language, texts from content/<lang>.json ---------- */
 const page = require('./views/page');
 const LANGS = ['it', 'en'];
 const loadContent = () => Object.fromEntries(LANGS.map((l) =>
   [l, JSON.parse(fs.readFileSync(path.join(__dirname, 'content', `${l}.json`), 'utf8'))]));
+// date the texts/template last changed: used for <lastmod> and dateModified
+const lastModified = () => new Date(Math.max(...[...LANGS.map((l) => `content/${l}.json`), 'views/page.js']
+  .map((f) => fs.statSync(path.join(__dirname, f)).mtimeMs))).toISOString().slice(0, 10);
 const renderAll = () => {
   const content = loadContent();
   const langs = LANGS.map((l) => ({ lang: l, path: content[l].path }));
-  return Object.fromEntries(LANGS.map((l) => [l, page(content[l], { siteUrl: SITE_URL, langs })]));
+  const opts = { siteUrl: SITE_URL, langs, modified: lastModified(), verification: GOOGLE_SITE_VERIFICATION };
+  const out = {};
+  for (const l of LANGS) {
+    out[l] = page(content[l], opts);
+    out[`${l}:404`] = page(content[l], { ...opts, noindex: true });   // 404s must not be indexed
+  }
+  return out;
 };
 // production renders once at startup; in development texts are re-read on every request
 const prerendered = NODE_ENV === 'production' ? renderAll() : null;
 const sendPage = (res, lang, status = 200) => {
-  const html = (prerendered || renderAll())[lang];
+  const html = (prerendered || renderAll())[status === 404 ? `${lang}:404` : lang];
   res.status(status).set('Cache-Control', 'no-cache').type('html').send(html);
 };
+/* ---------- SEO: robots.txt + sitemap.xml (need SITE_URL for absolute URLs) ---------- */
+app.get('/robots.txt', (req, res) => {
+  res.type('text').send(`User-agent: *\nAllow: /\nDisallow: /api/\n${siteBase ? `\nSitemap: ${siteBase}/sitemap.xml\n` : ''}`);
+});
+app.get('/sitemap.xml', (req, res) => {
+  if (!siteBase) return res.status(404).type('text').send('Set SITE_URL to enable the sitemap');
+  const paths = LANGS.map((l) => (l === 'it' ? '/' : `/${l}/`));
+  const alternates = LANGS.map((l, i) => `    <xhtml:link rel="alternate" hreflang="${l}" href="${siteBase}${paths[i]}"/>`).join('\n')
+    + `\n    <xhtml:link rel="alternate" hreflang="x-default" href="${siteBase}/"/>`;
+  const urls = paths.map((p) => `  <url>\n    <loc>${siteBase}${p}</loc>\n    <lastmod>${lastModified()}</lastmod>\n${alternates}\n  </url>`).join('\n');
+  res.type('application/xml').send(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls}\n</urlset>\n`);
+});
+
 app.get('/', (req, res) => sendPage(res, 'it'));
 app.get('/en', (req, res) => (req.path === '/en' ? res.redirect(301, '/en/') : sendPage(res, 'en')));
 
@@ -69,6 +101,11 @@ const staticOpts = (maxAge) => ({
 });
 app.use('/vendor/gsap', express.static(path.join(__dirname, 'node_modules/gsap/dist'), staticOpts('30d')));
 app.use('/vendor/lenis', express.static(path.join(__dirname, 'node_modules/lenis/dist'), staticOpts('30d')));
+// self-hosted fonts (no request to Google Fonts: faster and GDPR-friendly); files never change → cache 1 year
+const fontDir = (pkg) => express.static(path.join(__dirname, 'node_modules', pkg, 'files'), { maxAge: '365d', immutable: true });
+app.use('/fonts/anybody', fontDir('@fontsource-variable/anybody'));
+app.use('/fonts/instrument-serif', fontDir('@fontsource/instrument-serif'));
+app.use('/fonts/jetbrains-mono', fontDir('@fontsource/jetbrains-mono'));
 // no max-age on own files: browsers revalidate with ETag, so a new deploy is visible immediately
 app.use(express.static(path.join(__dirname, 'public'), { ...staticOpts(0), index: false }));
 

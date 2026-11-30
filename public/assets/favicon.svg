@@ -1,26 +1,20 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg width="64" height="64" viewBox="0 0 64 64" version="1.1" xmlns="http://www.w3.org/2000/svg">
-  <style>
-    .letter {
-      font-family: 'Segoe UI', Tahoma, sans-serif;
-      font-weight: bold;
-      font-size: 40px;
-      fill: url(#gradient);
-    }
-    .circle {
-      fill: #0a0a0a;
-      stroke: url(#gradient);
-      stroke-width: 2;
-    }
-  </style>
-  
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <defs>
-    <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#ff2d75" />
-      <stop offset="100%" stop-color="#2dffd5" />
+    <linearGradient id="g" x1="0.05" y1="0.1" x2="0.95" y2="0.9">
+      <stop offset="0" stop-color="#2dffd5"/>
+      <stop offset="0.5" stop-color="#8a5cff"/>
+      <stop offset="1" stop-color="#ff2d75"/>
     </linearGradient>
+    <radialGradient id="core" cx="0.42" cy="0.6" r="0.5">
+      <stop offset="0" stop-color="#07070b" stop-opacity="0.6"/>
+      <stop offset="1" stop-color="#07070b" stop-opacity="0"/>
+    </radialGradient>
   </defs>
-  
-  <circle class="circle" cx="32" cy="32" r="30" />
-  <text class="letter" x="50%" y="50%" text-anchor="middle" dominant-baseline="central">SD</text>
+  <rect width="64" height="64" rx="15" fill="#07070b"/>
+  <g>
+    <path id="b" d="M45 36.6A17 17 0 1 1 27.6 20Q36 19.5 40.7 12.9A7.5 7.5 0 1 1 51.5 23Q43.5 26.5 45 36.6Z" fill="url(#g)"/>
+    <path d="M45 36.6A17 17 0 1 1 27.6 20Q36 19.5 40.7 12.9A7.5 7.5 0 1 1 51.5 23Q43.5 26.5 45 36.6Z" fill="url(#core)"/>
+  </g>
+  <path d="M16 36C15.5 29 19 24 24.5 22.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity="0.9"/>
+  <circle cx="45.5" cy="14" r="1.7" fill="#fff" opacity="0.9"/>
 </svg>

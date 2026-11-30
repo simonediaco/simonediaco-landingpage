@@ -41,6 +41,12 @@ document.documentElement.addEventListener('pointerleave', () => mouse.active = f
    ===================================================== */
 const N = 16;               // 15 liquid drops + 1 cursor drop
 const CURSOR = N - 1;
+const TRAIL = 32;           // droplets left behind by the cursor while the mouse button is held
+const NB = N + TRAIL;       // balls sent to the shader
+const TRAIL_LIFE = 1.4;     // seconds a trail droplet takes to be reabsorbed
+const trail = Array.from({ length: TRAIL }, () => ({ x: 0, y: 0, vx: 0, vy: 0, r: 0, r0: 0, w: 0, age: 9 }));
+let trailNext = 0;
+const pour = { on: false, lx: 0, ly: 0 };   // pointer held down → pouring liquid
 const canvas = document.getElementById('liquid');
 const gl = canvas.getContext('webgl2', { antialias: false, premultipliedAlpha: false });
 
@@ -152,7 +158,8 @@ in vec2 p; void main(){ gl_Position = vec4(p,0.,1.); }`;
 const FS = `#version 300 es
 precision highp float;
 out vec4 o;
-uniform vec2 uRes; uniform float uTime; uniform float uDpr; uniform vec3 uB[${N}];
+uniform vec2 uRes; uniform float uTime; uniform float uDpr; uniform vec4 uB[${NB}];   // x, y, radius, weight
+
 float h21(vec2 p){ p = fract(p*vec2(123.34,456.21)); p += dot(p,p+45.32); return fract(p.x*p.y); }
 float noise(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f);
   return mix(mix(h21(i),h21(i+vec2(1,0)),f.x), mix(h21(i+vec2(0,1)),h21(i+vec2(1,1)),f.x), f.y); }
@@ -166,11 +173,12 @@ vec3 pal(float t){ // cyan -> violet -> pink -> amber -> cyan
 void main(){
   vec2 p = gl_FragCoord.xy;
   float f = 0.; vec2 g = vec2(0.);
-  for(int i=0;i<${N};i++){
-    vec3 b = uB[i];
+  for(int i=0;i<${NB};i++){
+    vec4 b = uB[i];
+    if (b.w < .002) continue;                // inactive trail droplets cost nothing
     vec2 d = p - b.xy;
     float s2 = b.z*b.z*1.45 + 1e-4;          // gaussian kernel: surface sits at d = r when f = .5
-    float v = exp(-dot(d,d)/s2);
+    float v = b.w * exp(-dot(d,d)/s2);       // weight < 1 dissolves a drop smoothly into its neighbours
     f += v; g += v * (-2.*d/s2);
   }
   float n1 = noise(p/(220.*uDpr) + vec2(uTime*.12, -uTime*.08));
@@ -223,7 +231,7 @@ void main(){
 }`;
 
 let prog, uRes, uTime, uDpr, uB, dpr = 1;
-const ubuf = new Float32Array(N * 3);
+const ubuf = new Float32Array(NB * 4);
 function initGL() {
   if (!gl) return false;
   const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
@@ -259,7 +267,7 @@ function step(time, dtRatio) {
     const b = balls[i];
     let tx, ty, tr;
     if (i === CURSOR) {
-      tx = mouse.x; ty = mouse.y; tr = mouse.active ? Math.min(S * .022, 22) : 0;
+      tx = mouse.x; ty = mouse.y; tr = mouse.active ? Math.min(S * .022, 22) * (pour.on ? 1.45 : 1) : 0;
     } else {
       [tx, ty, tr] = layout(i, t, W, H, S);
     }
@@ -286,16 +294,64 @@ function step(time, dtRatio) {
   }
   mouse.vx *= .85; mouse.vy *= .85;
   first = false;
+
+  // trail: while the button is held the cursor drop leaves liquid behind; each droplet
+  // keeps a bit of the hand's momentum, then thins out and is reabsorbed
+  const dt = dtRatio / 60;
+  if (pour.on) {
+    const cx = balls[CURSOR].x, cy = balls[CURSOR].y, gap = Math.min(S * .03, 26) * .8;
+    const dx = cx - pour.lx, dy = cy - pour.ly, dist = Math.hypot(dx, dy);
+    const n = Math.min(6, Math.floor(dist / gap));
+    for (let s = 1; s <= n; s++) emitTrail(pour.lx + dx * s / n, pour.ly + dy * s / n, S);
+    if (n) { pour.lx = cx; pour.ly = cy; }
+  }
+  for (const d of trail) {
+    if (d.age > TRAIL_LIFE) { d.w = 0; continue; }
+    d.age += dt;
+    d.vx *= Math.pow(.9, dtRatio); d.vy *= Math.pow(.9, dtRatio);
+    d.x += d.vx * dtRatio; d.y += d.vy * dtRatio;
+    const k = Math.min(1, d.age / TRAIL_LIFE);   // clamp: pow() of a negative number would be NaN
+    d.r = d.r0 * (k < .08 ? .6 + 5 * k : 1 + k * .25);     // swell in, then spread slightly…
+    d.w = k < .08 ? 1 : Math.pow(1 - (k - .08) / .92, 1.3); // …while it dissolves back into the liquid
+  }
 }
+
+function emitTrail(x, y, S) {
+  const d = trail[trailNext++ % TRAIL];
+  d.x = x; d.y = y; d.age = 0;
+  d.vx = mouse.vx * .25; d.vy = mouse.vy * .25;
+  const speed = Math.hypot(mouse.vx, mouse.vy);
+  d.r0 = Math.min(S * .03, 26) * gsap.utils.clamp(.55, 1, 1.1 - speed / 120);  // faster strokes → thinner trail
+  d.r = d.r0 * .6; d.w = 1;
+}
+
+/* press and drag (mouse/pen) → the cursor drop pours a trail of liquid.
+   Not on links, buttons or form fields, so the UI keeps working normally. */
+const INTERACTIVE = 'a, button, input, textarea, select, label';
+addEventListener('pointerdown', e => {
+  if (REDUCED || e.button !== 0 || e.target.closest(INTERACTIVE)) return;
+  if (e.pointerType === 'touch') {           // touch: no cursor drop, a tap leaves a single droplet
+    emitTrail(e.clientX, e.clientY, Math.min(innerWidth, innerHeight * 1.1));
+    return;
+  }
+  pour.on = true; pour.lx = e.clientX; pour.ly = e.clientY;
+  document.documentElement.classList.add('is-pouring');
+  emitTrail(e.clientX, e.clientY, Math.min(innerWidth, innerHeight * 1.1));
+});
+const stopPour = () => { pour.on = false; document.documentElement.classList.remove('is-pouring'); };
+addEventListener('pointerup', stopPour);
+addEventListener('pointercancel', stopPour);
+addEventListener('blur', stopPour);
 function render(time) {
   if (!glOK) return;
-  for (let i = 0; i < N; i++) {
-    const b = balls[i];
-    ubuf[i * 3] = b.x * dpr; ubuf[i * 3 + 1] = (innerHeight - b.y) * dpr; ubuf[i * 3 + 2] = Math.max(0, b.r) * dpr;
+  for (let i = 0; i < NB; i++) {
+    const b = i < N ? balls[i] : trail[i - N];
+    ubuf[i * 4] = b.x * dpr; ubuf[i * 4 + 1] = (innerHeight - b.y) * dpr;
+    ubuf[i * 4 + 2] = Math.max(0, b.r) * dpr; ubuf[i * 4 + 3] = i < N ? 1 : b.w;
   }
   gl.uniform2f(uRes, canvas.width, canvas.height);
   gl.uniform1f(uTime, time); gl.uniform1f(uDpr, dpr);
-  gl.uniform3fv(uB, ubuf);
+  gl.uniform4fv(uB, ubuf);
   gl.drawArrays(gl.TRIANGLES, 0, 3);
 }
 gsap.ticker.add((time, delta) => {
